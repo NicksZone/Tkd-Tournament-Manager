@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+.npm-cache/
+
+# Secrets — only the *.example files are committed
+.env
+.env.*
+!.env.example
+!.env.*.example
+!client/.env.development
+
+# Build output
+client/build/
+coverage/
+
+# Runtime uploads (Excel imports land here temporarily)
+server/uploads/
+
+# Local tooling
+.mcp.json
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,252 @@
+.bracket-container {
+  padding: 0;
+}
+
+/* Title block only shown when printing */
+.print-title {
+  display: none;
+}
+
+.bracket-group {
+  margin-bottom: 3rem;
+}
+
+.bracket-group h5 {
+  background: #fff;
+  border: 1px solid #e2e5e9;
+  font-size: 0.95rem;
+  padding: 7px 14px;
+  border-radius: 6px;
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+.bracket-scroll {
+  overflow-x: auto;
+  overflow-y: visible;
+  display: flex;
+  justify-content: safe center;
+  padding: 4px 0 12px;
+}
+
+.bracket-tree {
+  display: flex;
+  align-items: flex-start;
+  overflow: visible;
+  padding: 8px 0;
+  gap: 0;
+  min-width: min-content;
+}
+
+.bracket-round {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.bracket-round-label {
+  text-align: center;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #888;
+  margin-bottom: 4px;
+  padding: 0 4px;
+}
+
+.bracket-match {
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 5px;
+  overflow: hidden;
+  font-size: 0.78rem;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  line-height: 1.2;
+}
+
+.bracket-slot {
+  padding: 2px 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  min-height: 24px;
+  gap: 2px;
+}
+
+.bracket-slot:last-child {
+  border-bottom: none;
+}
+
+.bracket-slot.winner {
+  background: #e8f5ec;
+  box-shadow: inset 3px 0 0 #2f8f4e;
+  font-weight: 600;
+}
+
+.bracket-slot .name {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.75rem;
+}
+
+.bracket-slot .rank {
+  font-size: 0.6rem;
+  color: #999;
+  white-space: nowrap;
+}
+
+.bracket-slot .seed {
+  flex: 0 0 auto;
+  min-width: 15px;
+  text-align: center;
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: #5b6472;
+  background: #eceff3;
+  border-radius: 3px;
+  padding: 0 3px;
+}
+
+.bracket-slot .by {
+  color: #aaa;
+  font-style: italic;
+  font-size: 0.72rem;
+}
+
+.bracket-slot .win-btn {
+  font-size: 0.6rem;
+  padding: 0px 4px;
+  line-height: 1.2;
+}
+
+.bracket-match-footer {
+  padding: 1px 6px;
+  font-size: 0.6rem;
+  color: #999;
+  background: #fafafa;
+  display: flex;
+  justify-content: space-between;
+  line-height: 1.3;
+}
+
+/* ---- Print / PDF ---- */
+@media print {
+  @page {
+    size: landscape;
+    margin: 4mm;
+  }
+
+  .no-print,
+  .navbar,
+  .btn,
+  button,
+  .win-btn {
+    display: none !important;
+  }
+
+  /* Keep the match footer (fight number + winner) visible and legible in print;
+     the undo/W buttons inside it are still hidden by the button rule above. */
+  .bracket-match-footer {
+    display: flex !important;
+    font-size: 8px;
+    color: #333;
+    background: transparent;
+    padding: 1px 6px;
+  }
+
+  html, body {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .bracket-container {
+    width: 100%;
+    display: block;
+  }
+
+  /* Bootstrap's centered .container would cap the printable width at its
+     breakpoint (e.g. 960px) and shift content right — use the full paper width. */
+  .container {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* One bracket per page, enlarged to fill the page and centered both ways.
+     --print-scale is measured per-bracket by BracketView and applied as `zoom`
+     on the tree below (zoom scales layout, so this flexbox centering and the page
+     breaks are correct — plain `transform` scales only the picture and misbehaves). */
+  .bracket-group {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    page-break-before: always;
+    break-before: page;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;   /* vertical centering within the page */
+    height: 720px;             /* ~one printable landscape page */
+    overflow: hidden;
+  }
+
+  /* First bracket shares page 1 with the title — no leading blank page */
+  .bracket-group:first-of-type {
+    page-break-before: avoid;
+    break-before: avoid;
+  }
+
+  .print-title {
+    display: block !important;
+    text-align: center;
+    font-weight: bold;
+    font-size: 16px;
+    margin: 0 0 6px;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  .bracket-group h5 {
+    font-size: 14px;
+    padding: 3px 8px;
+    margin-bottom: 4px;
+    text-align: center;
+  }
+
+  .bracket-scroll {
+    display: flex;
+    justify-content: center;   /* horizontal centering within the page */
+    overflow: visible !important;
+    padding: 0;
+  }
+
+  .bracket-tree {
+    overflow: visible !important;
+    padding: 0;
+    zoom: var(--print-scale, 1);
+  }
+
+  .bracket-match {
+    border: 1px solid #333;
+    box-shadow: none;
+  }
+
+  /* NOTE: no column-width override here — print must keep the on-screen layout
+     so the measured fit-to-page scale stays accurate. */
+
+  .bracket-round-label {
+    font-size: 8px;
+    font-weight: bold;
+    color: #333;
+  }
+
+  svg line {
+    stroke: #666 !important;
+    stroke-width: 1 !important;
+  }
+}
